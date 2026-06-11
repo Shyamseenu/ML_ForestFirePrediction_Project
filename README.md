@@ -55,8 +55,14 @@ The dataset covers two regions of Algeria (Bejaia and Si-Bel-Abbes) and contains
 
 ```
 .
-├── Algerian_forest_fires_dataset_cleaned.csv  # Input dataset
-├── train_model.py                             # Main training script
+├── app.py                                      # Flask prediction app
+├── data/
+│   └── Algerian_forest_fires_dataset_cleaned.csv
+├── models/
+│   └── train_model.py                         # Main training script
+├── src/                                       # Saved scaler, models, and feature list
+├── static/                                    # Frontend assets
+├── templates/                                 # Flask templates
 ├── requirements.txt                           # Python dependencies
 └── README.md
 ```
@@ -83,7 +89,7 @@ The dataset covers two regions of Algeria (Bejaia and Si-Bel-Abbes) and contains
    pip install -r requirements.txt
    ```
 
-4. Place `Algerian_forest_fires_dataset_cleaned.csv` in the same directory as `train_model.py`.
+4. Place `Algerian_forest_fires_dataset_cleaned.csv` inside the `data/` directory.
 
 ---
 
@@ -92,7 +98,7 @@ The dataset covers two regions of Algeria (Bejaia and Si-Bel-Abbes) and contains
 Run the training script:
 
 ```bash
-python train_model.py
+python3 models/train_model.py
 ```
 
 The script will:
@@ -100,6 +106,7 @@ The script will:
 - Print MSE, RMSE, and R² for each model to the console
 - Display the best cross-validated hyperparameters for Ridge, Lasso, and ElasticNet
 - Show a series of plots (correlation heatmap, scaling comparison, model comparison charts)
+- Save trained artifacts in `src/`, including `features.json` for the Flask app
 
 ---
 
